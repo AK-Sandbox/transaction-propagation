@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    # Values will be overridden by Testcontainers in tests
+    url: jdbc:postgresql://localhost:5432/txdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: false
+  sql:
+    init:
+      mode: never
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+server:
+  port: 8099
+logging:
+  level:
+    org.hibernate.SQL: info
+    org.springframework.transaction: debug
